@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2153 # Prevent false findings around env variables that are set in the action.
 #
 # Creates a cluster on infra.
 #
