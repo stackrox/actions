@@ -5,21 +5,6 @@
 
 set -euo pipefail
 
-FLAVOR="$1"
-NAME="$2"
-LIFESPAN="$3"
-WAIT="$4"
-NO_SLACK="$5"
-ENDPOINT="$6"
-INSECURE="$7"
-DESCRIPTION="${8}"
-
-if [ "$#" -gt 8 ]; then
-    ARGS="$9"
-else
-    ARGS=""
-fi
-
 check_not_empty \
     FLAVOR NAME LIFESPAN WAIT \
     INFRA_TOKEN
@@ -115,6 +100,14 @@ for arg in "${args[@]}"; do
     OPTIONS+=("--arg")
     OPTIONS+=("$arg")
 done
+
+while read -r arg; do
+    if [[ "$arg" =~ ^[[:space:]]*$ ]]; then
+        continue
+    fi
+    OPTIONS+=("--arg")
+    OPTIONS+=("$arg")
+done <<<"$ARGS_NL"
 
 infractl_call create "$FLAVOR" "$CNAME" \
     --lifespan "$LIFESPAN" \
