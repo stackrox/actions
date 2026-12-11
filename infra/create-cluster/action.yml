@@ -16,11 +16,11 @@ inputs:
     required: false
   args:
     description: |
-      Deprecated, use `args-nl` instead.
+      Deprecated, use `args-multiline` instead.
       Comma separated flavor arguments. E.g. nodes=5,main-image=main:tag
     required: false
     default: ""
-  args-nl:
+  args-multiline:
     description: |
       Newline-separated flavor arguments. For example
         nodes=5
@@ -29,7 +29,7 @@ inputs:
     default: ""
   openshift-feature-gates:
     description: |
-      Deprecated and ignored, pass `feature-gates=<single-line-yaml>` in `args-nl` instead.
+      Deprecated and ignored, pass `feature-gates=<single-line-yaml>` in `args-multiline` instead.
       Feature gates for the OpenShift flavor, as a YAML flow list.
     required: false
     default: ""
@@ -81,7 +81,7 @@ runs:
         INSECURE: ${{ inputs.insecure }}
         DESCRIPTION: ${{ inputs.description }}
         ARGS: ${{ inputs.args }}
-        ARGS_NL: ${{ inputs.args-nl }}
+        ARGS_MULTILINE: ${{ inputs.args-multiline }}
       run: |
         "${GITHUB_ACTION_PATH}/../../common/common.sh" \
           "${GITHUB_ACTION_PATH}/create-cluster.sh"

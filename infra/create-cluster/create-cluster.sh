@@ -107,7 +107,7 @@ while read -r arg; do
     fi
     OPTIONS+=("--arg")
     OPTIONS+=("$arg")
-done <<<"$ARGS_NL"
+done <<<"$ARGS_MULTILINE"
 
 infractl_call create "$FLAVOR" "$CNAME" \
     --lifespan "$LIFESPAN" \
