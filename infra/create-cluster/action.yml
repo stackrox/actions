@@ -15,15 +15,22 @@ inputs:
     default: 48h
     required: false
   args:
-    description: Comma separated flavor arguments. Ex. nodes=5,main-image=main:tag
+    description: |
+      Deprecated, use `args-nl` instead.
+      Comma separated flavor arguments. E.g. nodes=5,main-image=main:tag
+    required: false
+    default: ""
+  args-nl:
+    description: |
+      Newline-separated flavor arguments. For example
+        nodes=5
+        main-image=main:tag
     required: false
     default: ""
   openshift-feature-gates:
-    description: Feature gates for the OpenShift flavor, as a YAML flow list.
-    required: false
-    default: ""
-  openshift-extra-manifest:
-    description: Contents of an extra installation manifest for the OpenShift flavor.
+    description: |
+      Deprecated and ignored, pass `feature-gates=<single-line-yaml>` in `args-nl` instead.
+      Feature gates for the OpenShift flavor, as a YAML flow list.
     required: false
     default: ""
   wait:
@@ -65,8 +72,6 @@ runs:
       shell: bash
       env:
         INFRA_TOKEN: "${{ inputs.token }}"
-        OPENSHIFT_FEATURE_GATES: "${{ inputs.openshift-feature-gates }}"
-        OPENSHIFT_EXTRA_MANIFEST: "${{ inputs.openshift-extra-manifest }}"
       run: |
         echo "::add-mask::$INFRA_TOKEN"
         set -uo pipefail
