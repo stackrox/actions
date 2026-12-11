@@ -13,7 +13,7 @@ ALLOWED_NAMES="^[a-z][a-z0-9-]{1,26}[a-z0-9]$"
 CNAME="${NAME//./-}"
 
 if ! [[ "${CNAME}" =~ ${ALLOWED_NAMES} ]]; then
-    gh_log error "The cluster name must comply to the regular expression: \"${ALLOWED_NAMES}"\"
+    gh_log error "The cluster name must comply to the regular expression: \"${ALLOWED_NAMES}\""
     exit 1
 fi
 
