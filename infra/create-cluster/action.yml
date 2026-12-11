@@ -83,6 +83,5 @@ runs:
         ARGS: ${{ inputs.args }}
         ARGS_NL: ${{ inputs.args-nl }}
       run: |
-        echo "::add-mask::$INFRA_TOKEN"
         "${GITHUB_ACTION_PATH}/../../common/common.sh" \
           "${GITHUB_ACTION_PATH}/create-cluster.sh"
