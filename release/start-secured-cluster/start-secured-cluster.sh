@@ -50,6 +50,9 @@ if [[ "${MONITORING_SUPPORT:-}" == "true" ]]; then
         )
     fi
 
+    # An unset PAGERDUTY_INTEGRATION_KEY makes envsubst emit an empty service_key,
+    # which Alertmanager rejects at startup and then crash-loops.
+    PAGERDUTY_INTEGRATION_KEY="${PAGERDUTY_INTEGRATION_KEY:-dummy-key-for-dev}" \
     envsubst < "${monitoring_chart}/values.yaml" > "$monitoring_values"
     helm dependency update "$monitoring_chart"
     helm upgrade -n stackrox --install --create-namespace stackrox-monitoring \
