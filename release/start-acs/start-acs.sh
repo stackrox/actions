@@ -49,7 +49,7 @@ if [[ "${MONITORING_SUPPORT:-}" == "true" ]]; then
     monitoring_values="$(mktemp)"
     # An unset PAGERDUTY_INTEGRATION_KEY makes envsubst emit an empty service_key,
     # which Alertmanager rejects at startup and then crash-loops.
-    export PAGERDUTY_INTEGRATION_KEY="${PAGERDUTY_INTEGRATION_KEY:-dummy-key-for-dev}"
+    PAGERDUTY_INTEGRATION_KEY="${PAGERDUTY_INTEGRATION_KEY:-dummy-key-for-dev}" \
     envsubst < "${STACKROX_DIR}/deploy/charts/monitoring/values.yaml" > "$monitoring_values"
     helm dependency update "${STACKROX_DIR}/deploy/charts/monitoring"
     helm upgrade -n stackrox --install stackrox-monitoring \
