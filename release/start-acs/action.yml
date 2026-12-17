@@ -43,7 +43,7 @@ runs:
         username: ${{ inputs.registry-username }}
         password: ${{ inputs.registry-password }}
 
-    - uses: ./.actions/roxie/install-cli
+    - uses: $/roxie/install-cli
       with:
         version: v0.4.5
         gh-token: ${{ inputs.gh-token }}
