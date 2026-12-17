@@ -5,5 +5,5 @@ jobs:
   actionlint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: reviewdog/action-shellcheck@v1
+      - uses: actions/checkout@v4.4.0
+      - uses: reviewdog/action-shellcheck@v1.36.0
