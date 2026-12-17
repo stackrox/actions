@@ -36,3 +36,31 @@ jobs:
           lifespan: 1h
           wait: true
           token: ${{ secrets.INFRA_TOKEN }}
+
+  test-upload-download-artifact:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Generate a random file
+        shell: bash
+        run: |
+          cat /proc/sys/kernel/random/uuid | tee random-test-file
+          [[ -s random-test-file ]]
+
+      - name: Upload the file as artifact
+        uses: $/artifacts/upload-artifact-with-retry
+        with:
+          path: random-test-file
+          if-no-files-found: error
+          retention-days: 1
+          archive: false
+
+      - name: Download the artifact
+        uses: $/artifacts/download-artifact-with-retry
+        with:
+          name: random-test-file
+          path: downloaded
+
+      - name: Check that contents are the same
+        shell: bash
+        run: |
+          diff --report-identical-files random-test-file downloaded/random-test-file
