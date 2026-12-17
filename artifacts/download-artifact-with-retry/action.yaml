@@ -20,6 +20,12 @@ runs:
         path: ${{ inputs.path }}
         pattern: ${{ inputs.pattern }}
       continue-on-error: true
+
+    - name: sleep 5s
+      if: steps.download-artifact-try1.outcome == 'failure'
+      shell: bash
+      run: sleep 5s
+
     - id: download-artifact-try2
       if: steps.download-artifact-try1.outcome == 'failure'
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # ratchet:actions/download-artifact@v8
@@ -28,6 +34,12 @@ runs:
         path: ${{ inputs.path }}
         pattern: ${{ inputs.pattern }}
       continue-on-error: true
+
+    - name: sleep 10s
+      if: steps.download-artifact-try2.outcome == 'failure'
+      shell: bash
+      run: sleep 10s
+
     - if: steps.download-artifact-try2.outcome == 'failure'
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # ratchet:actions/download-artifact@v8
       with:
