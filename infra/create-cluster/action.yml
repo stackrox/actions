@@ -15,15 +15,22 @@ inputs:
     default: 48h
     required: false
   args:
-    description: Comma separated flavor arguments. Ex. nodes=5,main-image=main:tag
+    description: |
+      Deprecated, use `args-multiline` instead.
+      Comma separated flavor arguments. E.g. nodes=5,main-image=main:tag
+    required: false
+    default: ""
+  args-multiline:
+    description: |
+      Newline-separated flavor arguments. For example
+        nodes=5
+        main-image=main:tag
     required: false
     default: ""
   openshift-feature-gates:
-    description: Feature gates for the OpenShift flavor, as a YAML flow list.
-    required: false
-    default: ""
-  openshift-extra-manifest:
-    description: Contents of an extra installation manifest for the OpenShift flavor.
+    description: |
+      Deprecated and ignored, pass `feature-gates=<single-line-yaml>` in `args-multiline` instead.
+      Feature gates for the OpenShift flavor, as a YAML flow list.
     required: false
     default: ""
   wait:
@@ -57,27 +64,24 @@ runs:
     - name: Validate the infractl install and its token
       shell: bash
       env:
-        INFRA_TOKEN: "${{ inputs.token }}"
+        INFRA_TOKEN: ${{ inputs.token }}
       run: |
         infractl whoami
 
     - name: Create Cluster
       shell: bash
       env:
-        INFRA_TOKEN: "${{ inputs.token }}"
-        OPENSHIFT_FEATURE_GATES: "${{ inputs.openshift-feature-gates }}"
-        OPENSHIFT_EXTRA_MANIFEST: "${{ inputs.openshift-extra-manifest }}"
+        INFRA_TOKEN: ${{ inputs.token }}
+        FLAVOR: ${{ inputs.flavor }}
+        NAME: ${{ inputs.name }}
+        LIFESPAN: ${{ inputs.lifespan }}
+        WAIT: ${{ inputs.wait }}
+        NO_SLACK: ${{ inputs.no-slack }}
+        ENDPOINT: ${{ inputs.endpoint }}
+        INSECURE: ${{ inputs.insecure }}
+        DESCRIPTION: ${{ inputs.description }}
+        ARGS: ${{ inputs.args }}
+        ARGS_MULTILINE: ${{ inputs.args-multiline }}
       run: |
-        echo "::add-mask::$INFRA_TOKEN"
-        set -uo pipefail
         "${GITHUB_ACTION_PATH}/../../common/common.sh" \
-          "${GITHUB_ACTION_PATH}/create-cluster.sh" \
-          "${{ inputs.flavor }}" \
-          "${{ inputs.name }}" \
-          "${{ inputs.lifespan }}" \
-          "${{ inputs.wait }}" \
-          "${{ inputs.no-slack }}" \
-          "${{ inputs.endpoint }}" \
-          "${{ inputs.insecure }}" \
-          "${{ inputs.description }}" \
-          "${{ inputs.args }}"
+          "${GITHUB_ACTION_PATH}/create-cluster.sh"

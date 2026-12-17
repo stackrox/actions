@@ -1,24 +1,10 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2153 # Prevent false findings around env variables that are set in the action.
 #
 # Creates a cluster on infra.
 #
 
 set -euo pipefail
-
-FLAVOR="$1"
-NAME="$2"
-LIFESPAN="$3"
-WAIT="$4"
-NO_SLACK="$5"
-ENDPOINT="$6"
-INSECURE="$7"
-DESCRIPTION="${8}"
-
-if [ "$#" -gt 8 ]; then
-    ARGS="$9"
-else
-    ARGS=""
-fi
 
 check_not_empty \
     FLAVOR NAME LIFESPAN WAIT \
@@ -28,7 +14,7 @@ ALLOWED_NAMES="^[a-z][a-z0-9-]{1,26}[a-z0-9]$"
 CNAME="${NAME//./-}"
 
 if ! [[ "${CNAME}" =~ ${ALLOWED_NAMES} ]]; then
-    gh_log error "The cluster name must comply to the regular expression: \"${ALLOWED_NAMES}"\"
+    gh_log error "The cluster name must comply to the regular expression: \"${ALLOWED_NAMES}\""
     exit 1
 fi
 
@@ -116,12 +102,13 @@ for arg in "${args[@]}"; do
     OPTIONS+=("$arg")
 done
 
-if [[ -n "${OPENSHIFT_FEATURE_GATES:-}" ]]; then
-    OPTIONS+=(--arg "feature-gates=$OPENSHIFT_FEATURE_GATES")
-fi
-if [[ -n "${OPENSHIFT_EXTRA_MANIFEST:-}" ]]; then
-    OPTIONS+=(--arg "extra-manifest=$OPENSHIFT_EXTRA_MANIFEST")
-fi
+while read -r arg; do
+    if [[ "$arg" =~ ^[[:space:]]*$ ]]; then
+        continue
+    fi
+    OPTIONS+=("--arg")
+    OPTIONS+=("$arg")
+done <<<"$ARGS_MULTILINE"
 
 infractl_call create "$FLAVOR" "$CNAME" \
     --lifespan "$LIFESPAN" \
