@@ -31,7 +31,7 @@ runs:
   using: composite
   steps:
     - name: "Wait for image to be built: quay.io/${{ inputs.image }}:${{ inputs.version }}"
-      uses: stackrox/actions/release/wait-for-image@v1
+      uses: $/release/wait-for-image
       with:
         token: ${{ inputs.quay-bearer-token }}
         image: ${{ inputs.image }}:${{ inputs.version }}
