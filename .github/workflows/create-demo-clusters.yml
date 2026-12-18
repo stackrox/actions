@@ -112,13 +112,13 @@ jobs:
         image: [main, scanner-v4, scanner-v4-db, collector]
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
       - name: Wait for the ${{matrix.image}} image
-        uses: ./.actions/release/wait-for-image
+        uses: $/release/wait-for-image
         with:
           token: ${{secrets.QUAY_RHACS_ENG_BEARER_TOKEN}}
           image: "rhacs-eng/${{ matrix.image }}:${{ inputs.version }}"
@@ -133,12 +133,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: ./.actions/infra/create-cluster
+      - uses: $/infra/create-cluster
         with:
           token: ${{ secrets.INFRA_TOKEN }}
           flavor: qa-demo
@@ -195,12 +195,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: ./.actions/infra/create-cluster
+      - uses: $/infra/create-cluster
         with:
           token: ${{ secrets.INFRA_TOKEN }}
           flavor: openshift-4-demo
@@ -260,12 +260,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: ./.actions/infra/create-cluster
+      - uses: $/infra/create-cluster
         with:
           token: ${{ secrets.INFRA_TOKEN }}
           flavor: gke-default
@@ -285,12 +285,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: ./.actions/infra/create-cluster
+      - uses: $/infra/create-cluster
         with:
           token: ${{ secrets.INFRA_TOKEN }}
           flavor: gke-default
@@ -314,7 +314,7 @@ jobs:
       INFRA_TOKEN: ${{secrets.INFRA_TOKEN}}
       USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: $/infra/install-infractl
       - name: Test readiness
         run: |
           STATUS=$(infractl get "${NAME//./-}" --json | jq -r .Status)
@@ -322,22 +322,22 @@ jobs:
             exit 1
           fi
       - name: Check out stackrox code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/stackrox
           ref: ${{ needs.parse-refs.outputs.version-ref }}
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@v2.1.13"
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@v2.2.1"
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -360,7 +360,7 @@ jobs:
           infractl artifacts "${NAME//./-}" -d artifacts >> "$GITHUB_STEP_SUMMARY"
       - name: Launch central
         id: launch-central
-        uses: ./.actions/release/start-acs
+        uses: $/release/start-acs
         with:
           main-image-tag: ${{inputs.version}}
           kubeconfig: ${{ env.KUBECONFIG }}
@@ -422,7 +422,7 @@ jobs:
       INFRA_TOKEN: ${{secrets.INFRA_TOKEN}}
       USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: $/infra/install-infractl
       - name: Test readiness for secured cluster
         run: |
           STATUS=$(infractl get "${SECURED_CLUSTER_NAME//./-}" --json | jq -r .Status)
@@ -430,22 +430,22 @@ jobs:
             exit 1
           fi
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           ref: ${{ needs.parse-refs.outputs.version-ref }}
           repository: stackrox/stackrox
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@v2.1.13"
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@v2.2.1"
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -467,18 +467,18 @@ jobs:
         run: |
           infractl artifacts "${SECURED_CLUSTER_NAME//./-}" -d artifacts
       - name: Docker login to quay.io
-        uses: docker/login-action@v3
+        uses: docker/login-action@v3.7.0
         with:
           registry: quay.io
           username: ${{ secrets.QUAY_RHACS_ENG_RO_USERNAME }}
           password: ${{ secrets.QUAY_RHACS_ENG_RO_PASSWORD }}
-      - uses: ./.actions/roxie/install-cli
+      - uses: $/roxie/install-cli
         with:
           version: v0.4.5
           gh-token: ${{ env.GH_TOKEN }}
       - name: Launch secured cluster
         id: launch-secured-cluster
-        uses: ./.actions/release/start-secured-cluster
+        uses: $/release/start-secured-cluster
         with:
           main-image-tag: ${{inputs.version}}
           kubeconfig: ${{ env.KUBECONFIG }}
@@ -502,9 +502,9 @@ jobs:
       STACKROX_VERSION: ${{inputs.version}}
       LOAD_TYPE: "real"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: $/infra/install-infractl
       - name: Check out kube-burner config repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/${{ inputs.kube-burner-config-repo }}
           path: .kube-burner-config
@@ -516,17 +516,17 @@ jobs:
           cd ${{ github.workspace }}/benchmark-operator
           git checkout 081359d2a90ba556a603840b18015d10d05a89ec
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@v2.1.13"
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@v2.2.1"
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -553,7 +553,7 @@ jobs:
           REGISTRY_USERNAME: ${{ secrets.QUAY_RHACS_ENG_RO_USERNAME }}
           REGISTRY_PASSWORD: ${{ secrets.QUAY_RHACS_ENG_RO_PASSWORD }}
           ELASTICSEARCH_URL: "https://${{ secrets.K6_ELASTICSEARCH_USER }}:${{ secrets.K6_ELASTICSEARCH_PASSWORD }}@${{ secrets.K6_ELASTICSEARCH_URL }}"
-        uses: ./.actions/release/start-kube-burner
+        uses: $/release/start-kube-burner
         with:
           kube-burner-config-dir: ./.kube-burner-config/scripts/release-tools/kube-burner-configs/berserker-load
           benchmark-operator-dir: ${{ github.workspace }}/benchmark-operator
@@ -571,25 +571,25 @@ jobs:
       STACKROX_VERSION: ${{inputs.version}}
       LOAD_TYPE: "fake"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: $/infra/install-infractl
       - name: Check out kube-burner config repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/${{ inputs.kube-burner-config-repo }}
           path: .kube-burner-config
           ref: ${{ needs.parse-refs.outputs.version-ref }}
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@v2.1.13"
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@v2.2.1"
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -616,7 +616,7 @@ jobs:
           REGISTRY_USERNAME: ${{ secrets.QUAY_RHACS_ENG_RO_USERNAME }}
           REGISTRY_PASSWORD: ${{ secrets.QUAY_RHACS_ENG_RO_PASSWORD }}
           ELASTICSEARCH_URL: "https://${{ secrets.K6_ELASTICSEARCH_USER }}:${{ secrets.K6_ELASTICSEARCH_PASSWORD }}@${{ secrets.K6_ELASTICSEARCH_URL }}"
-        uses: ./.actions/release/start-kube-burner
+        uses: $/release/start-kube-burner
         with:
           kube-burner-config-dir: ./.kube-burner-config/scripts/release-tools/kube-burner-configs/no-load-only-elasticsearch
           benchmark-operator-dir: ${{ github.workspace }}/benchmark-operator

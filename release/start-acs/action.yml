@@ -37,13 +37,13 @@ runs:
   using: composite
   steps:
     - name: Docker login to quay.io
-      uses: docker/login-action@v3
+      uses: docker/login-action@v3.7.0
       with:
         registry: quay.io
         username: ${{ inputs.registry-username }}
         password: ${{ inputs.registry-password }}
 
-    - uses: ./.actions/roxie/install-cli
+    - uses: $/roxie/install-cli
       with:
         version: v0.4.5
         gh-token: ${{ inputs.gh-token }}

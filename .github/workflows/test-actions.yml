@@ -12,13 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Create a cluster
-        uses: ./infra/create-cluster
+        uses: $/infra/create-cluster
         with:
           flavor: gke-default
           name: actions-pr-${{ github.event.pull_request.number }}
@@ -28,7 +28,7 @@ jobs:
           token: ${{ secrets.INFRA_TOKEN }}
 
       - name: Repeat to test handling for existing clusters
-        uses: ./infra/create-cluster
+        uses: $/infra/create-cluster
         with:
           flavor: gke-default
           name: actions-pr-${{ github.event.pull_request.number }}
@@ -64,3 +64,20 @@ jobs:
         shell: bash
         run: |
           diff --report-identical-files random-test-file downloaded/random-test-file
+
+  test-scan-image-vulnerabilities:
+    runs-on: ubuntu-26.04
+    permissions:
+      # Needed for stackrox/central-login to create the JWT token.
+      id-token: write
+    steps:
+      - name: Scan
+        uses: $/release/scan-image-vulnerabilities
+        with:
+          # The idea is that this data-only container will remain free from CVEs.
+          image: rhacs-eng/release-operator-bundle
+          version: v5.0.0
+          wait-limit: 1
+          summary-prefix: Test operator bundle scan
+          quay-bearer-token: ${{ secrets.QUAY_RHACS_ENG_BEARER_TOKEN }}
+          central-url: ${{ vars.ACS_DOGFOODING_CENTRAL_URL }}
