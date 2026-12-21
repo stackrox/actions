@@ -1,0 +1,23 @@
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04  # The tool doesn't know about newer Ubuntu, so we teach it.
+
+# Configuration for file paths. The keys are glob patterns to match to file
+# paths relative to the repository root. The values are the configurations for
+# the file paths. Note that the path separator is always '/'.
+# The following configurations are available.
+#
+# "ignore" is an array of regular expression patterns. Matched error messages
+# are ignored. This is similar to the "-ignore" command line option.
+paths:
+  .github/workflows/**/*.{yml,yaml}:
+    ignore:
+      # Doing `uses: $/path/to/action` is legit but the tool does not know that so we ignore.
+      - 'specifying action "\$/.*" in invalid format because ref is missing'
+
+  .github/workflows/create-demo-clusters.yml:
+    ignore:
+      - 'index access of array must be type of number but got "bool"'
+
+  '**/action.{yml,yaml}':
+    ignore: []

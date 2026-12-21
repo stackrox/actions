@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4.4.0
       - uses: reviewdog/action-shellcheck@v1.36.0
+      - run: make lint-actions
 
   check-pinned-actions:
     runs-on: ubuntu-26.04
