@@ -1,5 +1,20 @@
-name: Lint GitHub Actions workflows
-on: [pull_request]
+name: Lint GitHub Actions and workflows
+
+on:
+  push:
+    tags:
+      - '*'
+    branches:
+      - master
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   actionlint:
@@ -7,3 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4.4.0
       - uses: reviewdog/action-shellcheck@v1.36.0
+
+  check-pinned-actions:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          make pin-actions
+          echo "Checking whether dependency Actions are correctly pinned."
+          echo "If this fails, run 'make pin-actions', review and commit the result."
+          git diff --exit-code HEAD
