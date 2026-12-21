@@ -10,62 +10,19 @@ permissions: {}
 
 ## All options
 
-| Input                 | Description                                                    | Default             |
-|-----------------------|----------------------------------------------------------------|---------------------|
-| [token](#token)       | Infra token                                                    |                     |
-| [flavor](#flavor)     | Cluster flavor                                                 |                     |
-| [name](#name)         | Cluster name                                                   |                     |
-| [lifespan](#lifespan) | Lifespan                                                       | `48h`               |
-| [args](#args)         | Arguments                                                      |                     |
-| [wait](#wait)         | Whether to wait for the cluster readiness                      | `'false'`           |
-| [no-slack](#no-slack) | Whether to to skip sending Slack messages for lifecycle events | `'false'`           |
-| [endpoint](#endpoint) | URL to infra deployment                                        | `infra.rox.systems` |
-| [insecure](#insecure) | Whether to allow insecure connections to infra deployment      | `'false'
-| [description](#description) | Cluster description text      | `''` `           |
-
-### Detailed options
-
-#### token
-
-Default value: unset
-
-#### flavor
-
-Default value: unset
-
-#### name
-
-Default value: unset
-
-Must comply to the regex: `[a-z][a-z0-9-]{1,26}[a-z0-9]`.
-
-#### lifespan
-
-Default value: `48h`
-
-#### args
-
-Default value: unset
-
-#### wait
-
-Default value: `'false'`
-
-#### no-slack
-
-Default value: `'false'`
-
-#### endpoint
-
-Default value: `infra.rox.systems`
-
-#### insecure
-
-Default value: `'false'`
-
-#### description
-
-Default value: `''`
+| Input            | Description                                                             | Default             |
+|------------------|-------------------------------------------------------------------------|---------------------|
+| `token`          | Infra token                                                             |                     |
+| `flavor`         | Cluster flavor                                                          |                     |
+| `name`           | Cluster name. Must comply to the regex: `[a-z][a-z0-9-]{1,26}[a-z0-9]`. |                     |
+| `lifespan`       | Lifespan                                                                | `48h`               |
+| `args`           | (Deprecated) Arguments, comma-separated                                 |                     |
+| `args-multiline` | Arguments, newline-separated                                            |                     |
+| `wait`           | Whether to wait for the cluster readiness                               | `'false'`           |
+| `no-slack`       | Whether to to skip sending Slack messages for lifecycle events          | `'false'`           |
+| `endpoint`       | URL to infra deployment                                                 | `infra.rox.systems` |
+| `insecure`       | Whether to allow insecure connections to infra deployment               | `'false'`           |
+| `description`    | Cluster description text                                                | `''`                |
 
 ## Usage
 
@@ -82,7 +39,9 @@ jobs:
         flavor: qa-demo
         name: qa-demo-test-cluster
         lifespan: 48h
-        args: main-image=quay.io/rhacs-eng/main:3.75.4
+        args-multiline: |
+          nodes=5
+          main-image=quay.io/rhacs-eng/main:3.75.4
         wait: "false"
         endpoint: localhost:8443
         insecure: "true"
