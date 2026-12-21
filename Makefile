@@ -14,3 +14,7 @@ lint-actions: bin/actionlint
 .PHONY: bin/actionlint
 bin/actionlint:
 	GOBIN=$(CURDIR)/bin go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca  # same as v1.7.12
+
+.PHONY: clean
+clean:
+	rm -rf bin
