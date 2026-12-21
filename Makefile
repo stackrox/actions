@@ -1,6 +1,7 @@
 .PHONY: pin-actions
 pin-actions: bin/ratchet
-	git ls-files | grep -E 'action\.ya?ml' | xargs -n1 bin/ratchet pin
+	git ls-files | grep -E '/action\.ya?ml$$' | xargs -n1 bin/ratchet pin
+	git ls-files | grep -E '^\.github/workflows/[^/]+\.ya?ml$$' | xargs -n1 bin/ratchet pin
 
 .PHONY: bin/ratchet
 bin/ratchet:
