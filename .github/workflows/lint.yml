@@ -30,6 +30,6 @@ jobs:
       - uses: actions/checkout@v7
       - run: |
           make pin-actions
-          echo "Checking whether dependency Actions are correctly pinned."
-          echo "If this fails, run 'make pin-actions', review and commit the result."
+          echo "::notice::INFO: Checking whether dependency Actions are correctly pinned."
+          echo "::notice::INFO: If this fails, run 'make pin-actions', review and commit the result."
           git diff --exit-code HEAD
