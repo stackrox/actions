@@ -30,6 +30,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
       - run: |
           make pin-actions
-          echo "::notice::INFO: Checking whether dependency Actions are correctly pinned."
-          echo "::notice::INFO: If this fails, run 'make pin-actions', review and commit the result."
+          echo "::notice::INFO: Checking whether dependency Actions are correctly pinned. If this fails, run 'make pin-actions', review and commit the result."
           git diff --exit-code HEAD
