@@ -38,12 +38,12 @@ runs:
         limit: ${{ inputs.wait-limit }}
 
     - name: Central login
-      uses: stackrox/central-login@v1.1.0
+      uses: stackrox/central-login@f279cbcbca09403458859284c0ada801cb903820 # ratchet:stackrox/central-login@v1.1.0
       with:
         endpoint: ${{ inputs.central-url }}
 
     - name: Install roxctl
-      uses: stackrox/roxctl-installer-action@v1.1.3
+      uses: stackrox/roxctl-installer-action@47fb4f5b275066b8322369e6e33fa010915b0d13 # ratchet:stackrox/roxctl-installer-action@v1.1.3
       with:
         central-endpoint: ${{ inputs.central-url }}
         central-token: ${{ env.ROX_API_TOKEN }}

@@ -1,7 +1,6 @@
 .PHONY: pin-actions
 pin-actions: bin/ratchet
 	git ls-files | grep -E 'action\.ya?ml' | xargs -n1 bin/ratchet pin
-	gh actions-lock
 
 .PHONY: bin/ratchet
 bin/ratchet:
