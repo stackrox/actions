@@ -20,14 +20,14 @@ jobs:
   actionlint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.4.0
-      - uses: reviewdog/action-shellcheck@v1.36.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # ratchet:actions/checkout@v4.4.0
+      - uses: reviewdog/action-shellcheck@39385a63cdff3dd57980aa2de7b02d88b9c5a2c8 # ratchet:reviewdog/action-shellcheck@v1.36.0
       - run: make lint-actions
 
   check-pinned-actions:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
       - run: |
           make pin-actions
           echo "::notice::INFO: Checking whether dependency Actions are correctly pinned."
