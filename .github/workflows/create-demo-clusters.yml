@@ -624,15 +624,13 @@ jobs:
   notify-failed-clusters:
     name: Notify about failed cluster creation
     needs:
-      [
-        properties,
-        create-k8s-cluster,
-        create-os4-cluster,
-        create-long-running-cluster-for-fake-load,
-        create-long-running-cluster-for-real-load,
-      ]
-    if:
-      >- # Required as create-*-cluster jobs could be skipped while other jobs could fail.
+      - properties
+      - create-k8s-cluster
+      - create-os4-cluster
+      - create-long-running-cluster-for-fake-load
+      - create-long-running-cluster-for-real-load
+    # Required as create-*-cluster jobs could be skipped while other jobs could fail.
+    if: |
       always() && (
         needs.create-k8s-cluster.result == 'failure' ||
         needs.create-os4-cluster.result == 'failure' ||
@@ -647,7 +645,7 @@ jobs:
         uses: slackapi/slack-github-action@v1.26.0
         with:
           channel-id: ${{ needs.properties.outputs.slack-channel }}
-          payload: >-
+          payload: |
             {
               "text": "Couldn't create test cluster. Check <${{github.server_url}}/${{github.repository}}/actions/runs/${{github.run_id}}|${{github.workflow}}> for details",
 
