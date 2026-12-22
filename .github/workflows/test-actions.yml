@@ -81,7 +81,7 @@ jobs:
         uses: $/release/scan-image-vulnerabilities
         with:
           # The idea is that this data-only container will remain free from CVEs.
-          image: rhacs-eng/release-operator-bundle
+          image: rhacs-eng/stackrox-operator-bundle
           version: v5.0.0
           wait-limit: 1
           summary-prefix: Test operator bundle scan
