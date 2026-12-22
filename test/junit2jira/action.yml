@@ -179,14 +179,14 @@ runs:
     - name: Authenticate with GCP
       id: gcp-auth
       if: inputs.gcp-metrics == 'true' && inputs.gcp-account != ''
-      uses: google-github-actions/auth@v2
+      uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # ratchet:google-github-actions/auth@v2
       with:
         credentials_json: ${{ inputs.gcp-account }}
         project_id: ${{ inputs.gcp-project }}
 
     - name: Set up Cloud SDK
       if: inputs.gcp-metrics == 'true' && inputs.gcp-account != ''
-      uses: google-github-actions/setup-gcloud@v2
+      uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # ratchet:google-github-actions/setup-gcloud@v2
 
     - name: Use stored gcloud credentials
       if: steps.gcp-auth.outcome == 'success'

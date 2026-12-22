@@ -112,7 +112,7 @@ jobs:
         image: [main, scanner-v4, scanner-v4-db, collector]
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
@@ -133,7 +133,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
@@ -161,7 +161,7 @@ jobs:
       - name: Post to Slack
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # ratchet:slackapi/slack-github-action@v1.26.0
         with:
           channel-id: ${{ needs.properties.outputs.slack-channel }}
           payload: >-
@@ -195,7 +195,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
@@ -223,7 +223,7 @@ jobs:
       - name: Post to Slack
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # ratchet:slackapi/slack-github-action@v1.26.0
         with:
           channel-id: ${{ needs.properties.outputs.slack-channel }}
           payload: >-
@@ -260,7 +260,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
@@ -285,7 +285,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
@@ -314,7 +314,7 @@ jobs:
       INFRA_TOKEN: ${{secrets.INFRA_TOKEN}}
       USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: stackrox/actions/infra/install-infractl@ab6b9ce89c3e5da82d90417b5c88e18c5acbd27f # ratchet:stackrox/actions/infra/install-infractl@v1
       - name: Test readiness
         run: |
           STATUS=$(infractl get "${NAME//./-}" --json | jq -r .Status)
@@ -322,22 +322,22 @@ jobs:
             exit 1
           fi
       - name: Check out stackrox code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/stackrox
           ref: ${{ needs.parse-refs.outputs.version-ref }}
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # ratchet:google-github-actions/auth@v2
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f" # ratchet:google-github-actions/setup-gcloud@v2
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -374,7 +374,7 @@ jobs:
       - name: Post to Slack
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # ratchet:slackapi/slack-github-action@v1.26.0
         with:
           channel-id: ${{ needs.properties.outputs.slack-channel }}
           payload: >-
@@ -422,7 +422,7 @@ jobs:
       INFRA_TOKEN: ${{secrets.INFRA_TOKEN}}
       USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: stackrox/actions/infra/install-infractl@ab6b9ce89c3e5da82d90417b5c88e18c5acbd27f # ratchet:stackrox/actions/infra/install-infractl@v1
       - name: Test readiness for secured cluster
         run: |
           STATUS=$(infractl get "${SECURED_CLUSTER_NAME//./-}" --json | jq -r .Status)
@@ -430,22 +430,22 @@ jobs:
             exit 1
           fi
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           ref: ${{ needs.parse-refs.outputs.version-ref }}
           repository: stackrox/stackrox
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # ratchet:google-github-actions/auth@v2
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f" # ratchet:google-github-actions/setup-gcloud@v2
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -467,7 +467,7 @@ jobs:
         run: |
           infractl artifacts "${SECURED_CLUSTER_NAME//./-}" -d artifacts
       - name: Docker login to quay.io
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # ratchet:docker/login-action@v3
         with:
           registry: quay.io
           username: ${{ secrets.QUAY_RHACS_ENG_RO_USERNAME }}
@@ -502,9 +502,9 @@ jobs:
       STACKROX_VERSION: ${{inputs.version}}
       LOAD_TYPE: "real"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: stackrox/actions/infra/install-infractl@ab6b9ce89c3e5da82d90417b5c88e18c5acbd27f # ratchet:stackrox/actions/infra/install-infractl@v1
       - name: Check out kube-burner config repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/${{ inputs.kube-burner-config-repo }}
           path: .kube-burner-config
@@ -516,17 +516,17 @@ jobs:
           cd ${{ github.workspace }}/benchmark-operator
           git checkout 081359d2a90ba556a603840b18015d10d05a89ec
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # ratchet:google-github-actions/auth@v2
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f" # ratchet:google-github-actions/setup-gcloud@v2
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -571,25 +571,25 @@ jobs:
       STACKROX_VERSION: ${{inputs.version}}
       LOAD_TYPE: "fake"
     steps:
-      - uses: stackrox/actions/infra/install-infractl@v1
+      - uses: stackrox/actions/infra/install-infractl@ab6b9ce89c3e5da82d90417b5c88e18c5acbd27f # ratchet:stackrox/actions/infra/install-infractl@v1
       - name: Check out kube-burner config repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/${{ inputs.kube-burner-config-repo }}
           path: .kube-burner-config
           ref: ${{ needs.parse-refs.outputs.version-ref }}
       - name: Checkout local action
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           repository: stackrox/actions
           path: .actions
           ref: ${{ inputs.workflow-ref }}
-      - uses: "google-github-actions/auth@v2"
+      - uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # ratchet:google-github-actions/auth@v2
         id: gcp-auth
         with:
           credentials_json: "${{ secrets.GCP_RELEASE_AUTOMATION_SA }}"
       - name: "Set up Cloud SDK"
-        uses: "google-github-actions/setup-gcloud@v2"
+        uses: "google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f" # ratchet:google-github-actions/setup-gcloud@v2
         with:
           install_components: "gke-gcloud-auth-plugin"
       - name: Use stored gcloud credentials
@@ -624,15 +624,13 @@ jobs:
   notify-failed-clusters:
     name: Notify about failed cluster creation
     needs:
-      [
-        properties,
-        create-k8s-cluster,
-        create-os4-cluster,
-        create-long-running-cluster-for-fake-load,
-        create-long-running-cluster-for-real-load,
-      ]
-    if:
-      >- # Required as create-*-cluster jobs could be skipped while other jobs could fail.
+      - properties
+      - create-k8s-cluster
+      - create-os4-cluster
+      - create-long-running-cluster-for-fake-load
+      - create-long-running-cluster-for-real-load
+    # Required as create-*-cluster jobs could be skipped while other jobs could fail.
+    if: |
       always() && (
         needs.create-k8s-cluster.result == 'failure' ||
         needs.create-os4-cluster.result == 'failure' ||
@@ -644,7 +642,7 @@ jobs:
       - name: Post to Slack
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # ratchet:slackapi/slack-github-action@v1.26.0
         with:
           channel-id: ${{ needs.properties.outputs.slack-channel }}
           payload: >-

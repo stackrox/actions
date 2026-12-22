@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Determine current sliding tag
@@ -18,7 +18,7 @@ jobs:
         run: |
           echo "sliding-tag=$(echo ${{ github.ref_name }} | cut -d . -f 1)" >> "$GITHUB_OUTPUT"
       - name: Move major version tag for ${{ github.ref_name }}
-        uses: ./release/move-tag
+        uses: $/release/move-tag
         with:
           sliding-tag: ${{ steps.sliding-tag.outputs.sliding-tag }}
           ref-name: ${{ github.ref_name }}
