@@ -54,8 +54,10 @@ def main():
 
     output_file = Path(args.output_file)
 
-    with tempfile.NamedTemporaryFile(mode='wt', encoding='utf-8', dir=output_file.parent, delete=False,
-                                     prefix=output_file.name + '-tmp-') as tmp_out:
+    with tempfile.NamedTemporaryFile(
+            mode='wt', encoding='utf-8', dir=output_file.parent, delete=False,
+            prefix=output_file.name + '-tmp-',
+    ) as tmp_out:
         tmp_name = tmp_out.name
         print('Rendering HTML...')
         pass2_render(tmp_out, args.title, grand_totals, valid_files, args.meta)
@@ -63,22 +65,28 @@ def main():
     Path(tmp_name).rename(output_file)
 
     size_mib = output_file.stat().st_size / 1024.0 / 1024
-    print(f'Wrote {output_file} ({size_mib:.2f} MiB, {len(valid_files)} input files, ' +
-          f'{grand_totals[Kind.TESTS]} tests, {grand_totals[Kind.FAILURES]} failed tests, ' +
-          f'{grand_totals[Kind.ERRORS]} test errors, {grand_totals[Kind.SKIPPED]} skipped tests)')
+    print(
+        f'Wrote {output_file} ({size_mib:.2f} MiB, {len(valid_files)} input files, ' +
+        f'{grand_totals[Kind.TESTS]} tests, {grand_totals[Kind.FAILURES]} failed tests, ' +
+        f'{grand_totals[Kind.ERRORS]} test errors, {grand_totals[Kind.SKIPPED]} skipped tests)',
+    )
 
     return 0
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(add_help=True,
-                                     description='Convert JUnit XML files in HTML single-file report.')
+    parser = argparse.ArgumentParser(
+        add_help=True,
+        description='Convert JUnit XML files in HTML single-file report.',
+    )
     parser.add_argument('input_dir', metavar='input-dir', help='Input directory with JUnit XML files.')
     parser.add_argument('output_file', metavar='output-file', help='Output HTML report file.')
     parser.add_argument('--title', default='Test Report', help='Title to put in the report file.')
-    parser.add_argument('--meta', action='append', default=[], metavar='KEY=VALUE',
-                        help='Additional metadata to include in the report. Can be repeated multiple times. '
-                             'Values for keys ending with _URL are rendered as links.')
+    parser.add_argument(
+        '--meta', action='append', default=[], metavar='KEY=VALUE',
+        help='Additional metadata to include in the report. Can be repeated multiple times. '
+             'Values for keys ending with _URL are rendered as links.',
+    )
     result = parser.parse_args(sys.argv[1:])
 
     parsed_meta = []
@@ -359,7 +367,8 @@ def write_doc_start(out, title):
         summary { cursor: pointer }
     """
 
-    out.write(f"""
+    out.write(
+        f"""
         <!doctype html>
         <html lang="en">
             <head>
@@ -373,7 +382,8 @@ def write_doc_start(out, title):
             <body>
                 <div class="container-fluid">
                     <h1>{esc(title)}</h1>
-    """)
+        """,
+    )
 
 
 def esc(t):
@@ -381,7 +391,8 @@ def esc(t):
 
 
 def write_doc_end(out):
-    out.write("""
+    out.write(
+        """
                 </div>
                 <script>
                     document.addEventListener('click', function(ev) {
@@ -394,15 +405,18 @@ def write_doc_end(out):
                 </script>
             </body>
         </html>
-    """)
+        """,
+    )
 
 
 def write_summary(out, counts, metadata):
-    out.write(f"""
+    out.write(
+        f"""
         <div class="card mb-3">
             <div class="card-body">
                 <h5 class="card-title">Summary</h5>
-    """)
+        """,
+    )
 
     write_counts(out, counts)
 
@@ -410,10 +424,12 @@ def write_summary(out, counts, metadata):
     write_key_value_table(out, metadata)
     out.write('</details>')
 
-    out.write("""
+    out.write(
+        """
             </div>
         </div>
-    """)
+        """,
+    )
 
 
 def write_counts(out, counts):
@@ -423,7 +439,8 @@ def write_counts(out, counts):
 
 
 def write_controls(out):
-    out.write("""
+    out.write(
+        """
         <div class="mb-3">
             <button class="btn btn-sm btn-outline-secondary me-2"
                 onclick="document.querySelectorAll('details.io').forEach(function(d){d.open=true;})">
@@ -434,7 +451,8 @@ def write_controls(out):
                 Collapse all
             </button>
         </div>
-    """)
+        """,
+    )
 
 
 def pass2_render_file(out, file, suites, suite_counter, case_counter):
@@ -468,35 +486,44 @@ def pass2_render_file(out, file, suites, suite_counter, case_counter):
 
 
 def write_suite_start(out, suite, file, suite_index):
-    out.write(f"""
+    out.write(
+        f"""
         <section id="s{suite_index}" class="suite">
             <h2 class="sh">{esc(suite.name)}<a class="anchor" href="#s{suite_index}">#</a></h2>
             <div class="mb-2">
-    """)
+        """,
+    )
+
     write_counts(out, suite.counts)
     if suite.time:
         out.write(f'<small class="text-muted">{esc(suite.time)}s</small>')
-    out.write("""
+    out.write(
+        """
             </div>
-    """)
+        """,
+    )
 
     out.write('<details class="io mb-2"><summary>Meta</summary>')
     write_key_value_table(out, suite.props + [('xml', str(file))])
     out.write('</details>')
 
     if suite.sysout:
-        out.write(f"""
+        out.write(
+            f"""
             <details class="io mb-2"><summary>system-out</summary>
                 <pre>{esc(suite.sysout)}</pre>
             </details>
-        """)
+            """,
+        )
 
     if suite.syserr:
-        out.write(f"""
+        out.write(
+            f"""
             <details class="io mb-2"><summary>system-err</summary>
                 <pre>{esc(suite.syserr)}</pre>
             </details>
-        """)
+            """,
+        )
 
 
 def write_suite_end(out):
@@ -524,7 +551,8 @@ def write_case(out, case_el, suite_name, case_index):
     time = case_el.get('time', '')
 
     display_name = get_case_display_name(
-        suite_name=suite_name, name=case_el.get('name', ''), classname=case_el.get('classname', ''))
+        suite_name=suite_name, name=case_el.get('name', ''), classname=case_el.get('classname', ''),
+    )
 
     props = collect_attributes(case_el, except_for={'time', 'name', 'classname'})
     # Will be easy to add properties to `props`, but I had no such data to test on.
@@ -535,7 +563,8 @@ def write_case(out, case_el, suite_name, case_index):
     details = []
     if outcome_el is not None:
         # 'message' and 'type' attributes are only present for Groovy tests when these get skipped, and it looks so:
-        # <skipped message="org.opentest4j.TestAbortedException: Ignored via @IgnoreIf" type="org.opentest4j.TestAbortedException">
+        # <skipped message="org.opentest4j.TestAbortedException: Ignored via @IgnoreIf"
+        #   type="org.opentest4j.TestAbortedException">
         # Therefore, we can take only 'message' and have a fallback for unseen future cases.
         message = outcome_el.get('message', '') or outcome_el.get('type', '')
         if message:
@@ -551,7 +580,8 @@ def write_case(out, case_el, suite_name, case_index):
     if syserr:
         details.append(f'<div class="fw-semibold small">system-err</div><pre>{esc(syserr)}</pre>')
 
-    out.write(f"""
+    out.write(
+        f"""
             <details class="io case" id="t{case_index}">
                 <summary class="{'d' if details or props else ''} row-grid {status.case_row_class}">
                     <div>
@@ -561,7 +591,9 @@ def write_case(out, case_el, suite_name, case_index):
                     <div>{esc(display_name)}</div>
                     <div>{esc(time) or '&nbsp;'}</div>
                 </summary>
-    """)
+        """,
+    )
+
     if details or props:
         out.write('<div class="dtl">')
         if props:
@@ -569,9 +601,12 @@ def write_case(out, case_el, suite_name, case_index):
         for d in details:
             out.write(d)
         out.write('</div>')
-    out.write(f"""
+
+    out.write(
+        f"""
             </details>
-    """)
+        """,
+    )
 
 
 def get_case_display_name(suite_name, name, classname):
@@ -580,12 +615,14 @@ def get_case_display_name(suite_name, name, classname):
     elif classname == suite_name:
         # Converter for Go unit tests does this, we don't want duplication.
         # <testsuite name="github.com/stackrox/rox/central/administration/events/handler" ...
-        #   <testcase name="TestEventsHandler" classname="github.com/stackrox/rox/central/administration/events/handler" ...
+        #   <testcase name="TestEventsHandler"
+        #     classname="github.com/stackrox/rox/central/administration/events/handler" ...
         return name
     elif classname.startswith(name) or classname.endswith(name):
         # UI tests tend to do this.
         # <testsuite name="Dashboard SummaryCounts" ...
-        #   <testcase name="should display 6 counts for Analyst role" classname="Dashboard SummaryCounts should display 6 counts for Analyst role">
+        #   <testcase name="should display 6 counts for Analyst role"
+        #     classname="Dashboard SummaryCounts should display 6 counts for Analyst role">
         return classname
     else:
         return f'{classname} / {name}'
