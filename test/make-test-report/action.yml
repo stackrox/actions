@@ -1,8 +1,8 @@
-name: make-tests-report
+name: make-test-report
 description: Generate HTML report from JUnit XML files and upload as GitHub artifact.
 inputs:
   directory:
-    description: Directory with Junit XML files.
+    description: Directory with JUnit XML files.
     required: true
   output-file:
     description: >
