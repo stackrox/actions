@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="IntegrationsTest" tests="20" skipped="0" failures="1" errors="0" timestamp="2026-10-01T08:39:11.285Z" hostname="runnervmtr4k5" time="589.583">
+    <properties/>
+    <testcase name="Verify create Email Integration (disableTLS=true, startTLS=DISABLED, authenticated=true, sendCreds=true)" classname="IntegrationsTest" time="34.464"/>
+    <testcase name="Verify create Email Integration (disableTLS=true, startTLS=DISABLED, authenticated=true, sendCreds=false)" classname="IntegrationsTest" time="37.51"/>
+    <testcase name="Verify create Email Integration (disableTLS=true, startTLS=DISABLED, authenticated=false, sendCreds=false)" classname="IntegrationsTest" time="34.323"/>
+    <testcase name="Verify create Email Integration (disableTLS=true, startTLS=DISABLED, authenticated=false, sendCreds=true)" classname="IntegrationsTest" time="37.627"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (no TLS, audit=false)" classname="IntegrationsTest" time="0.059"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, no verify, audit=false)" classname="IntegrationsTest" time="0.115"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, verify custom CA, audit=false)" classname="IntegrationsTest" time="0.138"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, verify system CA, audit=false)" classname="IntegrationsTest" time="3.362"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (no TLS, audit=true)" classname="IntegrationsTest" time="0.048"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, no verify, audit=true)" classname="IntegrationsTest" time="0.088"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, verify custom CA, audit=true)" classname="IntegrationsTest" time="0.159"/>
+    <testcase name="Verify create Generic Integration Test Endpoint (TLS, verify system CA, audit=true)" classname="IntegrationsTest" time="3.253"/>
+    <testcase name="Verify Network Simulator Notifications: SLACK" classname="IntegrationsTest" time="0.283">
+        <system-out><![CDATA[08:41:45 | INFO  | IntegrationsTest          | IntegrationsTest          | Starting testcase: Verify Network Simulator Notifications: SLACK
+          08:41:45 | DEBUG | IntegrationsTest          | Helpers                   | Calling services.NotifierService.addNotifier with 3 retries
+          08:41:46 | DEBUG | IntegrationsTest          | Notifier                  | Nothing to validate
+          08:41:46 | INFO  | IntegrationsTest          | IntegrationsTest          | Ending testcase
+          ]]></system-out>
+    </testcase>
+    <testcase name="Verify Network Simulator Notifications: GENERIC" classname="IntegrationsTest" time="397.128">
+        <failure message="java.net.ConnectException: Connection refused" type="java.net.ConnectException">java.net.ConnectException: Connection refused
+            at java.base/sun.nio.ch.Net.connect(Net.java:591)
+            at java.base/sun.nio.ch.Net.connect(Net.java:580)
+            [...]
+            at objects.GenericNotifier.validateNetpolNotification(Notifiers.groovy:111)
+            at IntegrationsTest.Verify Network Simulator Notifications: #type(IntegrationsTest.groovy:271)
+        </failure>
+        <system-out><![CDATA[08:41:46 | INFO  | reasons
+          08:41:46 | DEBUG | more reasons
+          ]]></system-out>
+    </testcase>
+    <testcase name="Verify Network Simulator Notifications: SLACK, GENERIC" classname="IntegrationsTest" time="0.435"/>
+    <testcase name="Verify Policy Violation Notifications: GENERIC" classname="IntegrationsTest" time="4.299"/>
+    <testcase name="Verify Attempted Policy Violation Notifications: GENERIC" classname="IntegrationsTest" time="5.786"/>
+    <testcase name="Verify Policy Violation Notifications Destination Overrides: Slack deploy override" classname="IntegrationsTest" time="3.886"/>
+    <testcase name="Verify Policy Violation Notifications Destination Overrides: Slack namespace override" classname="IntegrationsTest" time="4.078"/>
+    <testcase name="Verify syslog notifier" classname="IntegrationsTest" time="19.036"/>
+    <system-out><![CDATA[suite-level system out]]></system-out>
+    <system-err><![CDATA[suite-level system err]]></system-err>
+</testsuite>
