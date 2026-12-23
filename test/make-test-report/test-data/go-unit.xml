@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="18656" skipped="67">
+    <testsuite name="github.com/stackrox/rox/central/administration/events/handler" tests="2" failures="0" errors="0" id="0" hostname="runnervmtr4k5" time="0.040" timestamp="2026-09-30T16:54:11Z">
+        <properties>
+            <property name="coverage.statements.pct" value="70.00"></property>
+        </properties>
+        <testcase name="TestEventsHandler" classname="github.com/stackrox/rox/central/administration/events/handler" time="0.020"></testcase>
+        <testcase name="TestEventsHandler/TestConsumeEvents" classname="github.com/stackrox/rox/central/administration/events/handler" time="0.020"></testcase>
+        <system-out><![CDATA[	github.com/stackrox/rox/central/administration/events/datastore		coverage: 0.0% of statements
+	github.com/stackrox/rox/central/administration/events/datastore/internal/store/postgres		coverage: 0.0% of statements]]></system-out>
+    </testsuite>
+    <testsuite name="github.com/stackrox/rox/central/administration/usage/injector" tests="1" failures="0" errors="0" id="3" hostname="runnervmtr4k5" time="0.000" timestamp="2026-09-30T16:54:11Z">
+        <properties>
+            <property name="coverage.statements.pct" value="72.40"></property>
+        </properties>
+        <testcase name="TestInjectorStop" classname="github.com/stackrox/rox/central/administration/usage/injector" time="0.000">
+            <system-out><![CDATA[administration/usage/injector: 2026/09/30 16:00:03.135103 injector_impl.go:59: Info: Usage reporting stopped]]></system-out>
+        </testcase>
+        <system-out><![CDATA[	github.com/stackrox/rox/central/administration/usage/datastore/securedunits		coverage: 0.0% of statements]]></system-out>
+    </testsuite>
+</testsuites>

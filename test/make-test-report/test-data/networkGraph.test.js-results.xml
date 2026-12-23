@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="17.225" tests="5" failures="0">
+    <testsuite name="Root Suite" timestamp="2026-09-30T04:07:43" tests="0" file="cypress/integration/networkGraph/networkGraph.test.js" time="0.000" failures="0">
+    </testsuite>
+    <testsuite name="Network Graph smoke tests" timestamp="2026-09-30T04:07:43" tests="5" time="17.139" failures="0">
+        <testcase name="should visit using the left nav" time="5.656" classname="Network Graph smoke tests should visit using the left nav">
+        </testcase>
+        <testcase name="should visit from direct navigation" time="1.244" classname="Network Graph smoke tests should visit from direct navigation">
+        </testcase>
+        <testcase name="should render a graph, including toolbar, when cluster and namespace are selected" time="2.642" classname="Network Graph smoke tests should render a graph, including toolbar, when cluster and namespace are selected">
+        </testcase>
+        <testcase name="should correctly display entities when scope and filters are applied" time="4.690" classname="Network Graph smoke tests should correctly display entities when scope and filters are applied">
+        </testcase>
+        <testcase name="should allow the addition and deletion of CIDR blocks" time="2.651" classname="Network Graph smoke tests should allow the addition and deletion of CIDR blocks">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -98,3 +98,49 @@ jobs:
           summary-prefix: Scan roxctl
           quay-bearer-token: ${{ secrets.QUAY_RHACS_ENG_BEARER_TOKEN }}
           central-url: ${{ vars.ACS_DOGFOODING_CENTRAL_URL }}
+
+  test-make-test-report:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: 'false'
+
+      - uses: $/test/make-test-report
+        with:
+          directory: test/make-test-report/test-data
+          output-file: my-test-report.html
+          report-title: Self-test of the action
+          artifact-retention-days: 1
+
+      - name: Verify the report artifact can be downloaded
+        uses: $/artifacts/download-artifact-with-retry
+        with:
+          name: my-test-report.html
+          path: downloaded
+
+      - name: Install html tidy
+        shell: bash
+        run: sudo apt-get -y install tidy
+
+      - name: Check the report
+        shell: bash
+        run: |
+          report="downloaded/my-test-report.html"
+
+          echo -n "Checking $report is not empty ... "
+          [[ -s "$report" ]] && echo "pass"
+
+          echo -n "Checking HTML errors ... "
+          tidy -errors -q "$report" && echo "pass"
+
+          function assert_contains() {
+            echo -n "Checking report mentions $1 ... "
+            grep -q -F "$1" "$report" && echo "found"
+          }
+
+          assert_contains "TestEventsHandler"
+          assert_contains "Network Graph smoke tests"
+          assert_contains "Verify Policy Violation Notifications"
